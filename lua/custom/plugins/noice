@@ -1,0 +1,59 @@
+return {
+  'folke/noice.nvim',
+  event = 'VeryLazy',
+  config = function()
+    -- Setup notify first with background color to avoid the warning
+    require('notify').setup {
+      background_colour = '#000000',
+      timeout = 3000, -- Notifications stay for 3 seconds (default is 5000)
+    }
+    -- Then setup noice
+    require('noice').setup {
+      cmdline = {
+        enabled = true,
+        view = 'cmdline_popup',
+        opts = {},
+      },
+      -- Prevent Noice from intercepting macro keys
+      keymaps = {
+        preset = 'default',
+      },
+      messages = {
+        enabled = true,
+        view = 'notify',
+        view_error = 'notify',
+        view_warn = 'notify',
+      },
+      popupmenu = {
+        enabled = true,
+        backend = 'nui',
+      },
+      presets = {
+        bottom_search = true,
+        command_palette = true,
+        long_message_to_split = true,
+      },
+      routes = {
+        -- Fix for shell command output not showing (Neovim 0.11+)
+        {
+          filter = { event = 'msg_show', kind = { 'shell_out', 'shell_err', 'shell_ret' } },
+          view = 'split',
+        },
+        -- Skip startup help messages like "type :qa to exit"
+        {
+          filter = { event = 'msg_show', find = 'to exit' },
+          opts = { skip = true },
+        },
+        -- Skip intro messages
+        {
+          filter = { event = 'msg_show', kind = '', find = 'NVIM' },
+          opts = { skip = true },
+        },
+      },
+    }
+  end,
+  dependencies = {
+    'MunifTanjim/nui.nvim',
+    'rcarriga/nvim-notify',
+  },
+}
