@@ -995,3 +995,13 @@ map('n', '<leader>qq', ':qall<CR>', { desc = '[Q]uit nvim' })
 map('n', '<leader>ww', ':w<CR>', { desc = 'save file' })
 map('n', '<leader>wq', ':wq<CR>', { desc = 'save file' })
 map('v', '<leader>c', ':normal I#<CR>')
+-- [[OPENCODE]]
+map('n', '<leader>oa', function() require('opencode').ask('@this: ', { submit = true }) end, { desc = 'Ask opencode' })
+map('v', '<leader>oa', function() require('opencode').ask('@this: ', { submit = true }) end, { desc = 'Ask opencode with selection' })
+map({ 'n', 'x' }, '<leader>os', function() require('opencode').select() end, { desc = 'Select opencode action' })
+map({ 'n', 't' }, '<leader>ot', function() require('opencode').toggle() end, { desc = 'Toggle opencode' })
+map('n', '<leader>ou', function() require('opencode').command 'session.half.page.up' end, { desc = 'Scroll opencode up' })
+map('n', '<leader>od', function() require('opencode').command 'session.half.page.down' end, { desc = 'Scroll opencode down' })
+-- [[CCC color picker and changer]]
+map('n', '<leader>cp', '<cmd>CccPick<CR>', { noremap = true, silent = true })
+map('n', '<leader>cc', '<cmd>CccConvert<CR>', { noremap = true, silent = true })
